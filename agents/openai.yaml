@@ -1,0 +1,7 @@
+interface:
+  display_name: "kaikaiStudy"
+  short_description: "可视化学习教练：药剂学 / 波谱解析 期末冲刺"
+  brand_color: "#2563EB"
+  default_prompt: "用 $kaikaistudy 开始今天的复习。"
+policy:
+  allow_implicit_invocation: true

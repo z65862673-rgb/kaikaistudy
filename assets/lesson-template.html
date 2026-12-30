@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- 微课模板：复制本文件后，把下面的示例文字全部换成当前考点的内容；五块结构（直觉 / 原理 / 对照 / 考点 / 自测）保持不动 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微课 · 替换成章节名</title>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#e3e8ef;
+  --primary:#2563eb; --primary-soft:#e9f0ff;
+  --accent:#b45309; --accent-soft:#fdf1dc;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#dc2626; --bad-soft:#fdecec;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1217; --card:#161c24; --ink:#e6ebf2; --muted:#94a3b8; --line:#26303c;
+    --primary:#60a5fa; --primary-soft:#16243a;
+    --accent:#fbbf24; --accent-soft:#2e2410;
+    --ok:#4ade80; --ok-soft:#122a1c; --bad:#f87171; --bad-soft:#2c1616;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 72px}
+.icon{width:1.15em;height:1.15em;vertical-align:-.18em;fill:none;stroke:currentColor;
+  stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;box-shadow:var(--shadow);margin:16px 0}
+h1{font-size:26px;line-height:1.3;margin:6px 0 10px}
+h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+p{margin:.5em 0}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+  font-size:13px;background:var(--primary-soft);color:var(--primary);border:1px solid transparent}
+.pill.accent{background:var(--accent-soft);color:var(--accent)}
+.pill.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.hl{background:var(--accent-soft);color:var(--accent);padding:0 4px;border-radius:4px}
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:10px;margin:12px 0;
+  background:var(--primary-soft);color:var(--ink)}
+.callout.accent{background:var(--accent-soft)}
+.callout.ok{background:var(--ok-soft)}
+.callout.bad{background:var(--bad-soft)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare > div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.compare .diff{outline:2px solid var(--accent);outline-offset:-2px}
+.steps .step[hidden]{display:none}
+.controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:6px 14px}
+button:hover{border-color:var(--primary);color:var(--primary)}
+button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.quiz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card)}
+.quiz .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.quiz .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.feedback{margin-top:8px;font-size:15px}
+.reveal-body[hidden]{display:none}
+.slider-demo input[type=range]{width:100%}
+.readout{font-variant-numeric:tabular-nums;font-weight:600;color:var(--primary)}
+.struct svg,.spectrum svg{width:100%;height:auto;display:block;background:var(--card);
+  border:1px solid var(--line);border-radius:10px}
+.struct text,.spectrum text{fill:var(--ink);font:13px system-ui,sans-serif}
+.spectrum .axis{stroke:var(--muted);stroke-width:1.2;fill:none}
+.spectrum .curve{stroke:var(--primary);stroke-width:2;fill:none}
+.spectrum .peak-label{fill:var(--accent);font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.flow .node{padding:8px 12px;border-radius:10px;background:var(--primary-soft);border:1px solid var(--line)}
+.flow .arrow{color:var(--muted)}
+.checklist label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:640px){.compare{grid-template-columns:1fr}}
+@media print{body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<!-- Lucide 图标（内联，离线可用） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<div class="wrap">
+
+  <!-- ===== 标题卡：科目 · 章节 · 考点编号 · 本轮目标 · 距考试 N 天 ===== -->
+  <div class="card">
+    <div class="eyebrow">波谱解析 · 第 3 章 红外光谱</div>
+    <h1>红外光谱：先看三个区</h1>
+    <div class="meta">
+      <span class="pill"><svg class="icon"><use href="#i-target"/></svg>BP-03-01</span>
+      <span class="pill accent"><svg class="icon"><use href="#i-clock"/></svg>距考试 6 天</span>
+      <span class="pill ghost">本轮目标：看到 IR 谱，能说出官能团区 / 指纹区各管什么</span>
+    </div>
+  </div>
+
+  <!-- ===== ① 直觉：生活类比，一句话 ===== -->
+  <div class="card">
+    <h2><svg class="icon"><use href="#i-lightbulb"/></svg>先有个感觉</h2>
+    <p>把红外谱想成一张「<mark class="hl">按键记录</mark>」：每个化学键都有自己爱按的那个键——吸了多少能量，就记在对应位置。</p>
+  </div>
+
+  <!-- ===== ② 原理：机制图 / 结构图 / 分步 / 滑块 ===== -->
+  <div class="card">
+    <h2><svg class="icon"><use href="#i-branch"/></svg>原理</h2>
+
+    <!-- 分步演示 -->
+    <div class="steps" data-steps>
+      <div class="step"><p>第 1 步：分子吸收红外光 → 化学键振动（伸缩 / 弯曲）。</p></div>
+      <div class="step" hidden><p>第 2 步：不同键的振动频率不同 → 在谱图上落在不同波数。</p></div>
+      <div class="step" hidden><p>第 3 步：频率受共轭、氢键、诱导影响 → 峰位置会挪。</p></div>
+      <div class="controls">
+        <button data-prev>← 上一步</button>
+        <span data-count>1 / 3</span>
+        <button data-next class="primary">下一步 →</button>
+      </div>
+    </div>
+
+    <!-- 滑块：参数 → 读数 -->
+    <div class="slider-demo">
+      <label>共轭程度：<span class="readout" data-out>0</span></label>
+      <input type="range" min="0" max="3" value="0" data-slider>
+      <p>羰基 C=O 吸收：<span class="readout" data-readout>1715</span> cm⁻¹</p>
+    </div>
+  </div>
+
+  <!-- ===== ③ 对照：易混概念并排 ===== -->
+  <div class="card">
+    <h2><svg class="icon"><use href="#i-columns"/></svg>对照</h2>
+    <div class="compare">
+      <div><strong>官能团区</strong><p>4000–1500 cm⁻¹<br>认「有什么基团」</p></div>
+      <div class="diff"><strong>指纹区</strong><p>1500–650 cm⁻¹<br>认「是哪一个化合物」</p></div>
+    </div>
+  </div>
+
+  <!-- ===== ④ 考点：考什么 / 怎么答 ===== -->
+  <div class="card">
+    <h2><svg class="icon"><use href="#i-target"/></svg>考点</h2>
+    <div class="callout accent"><svg class="icon"><use href="#i-alert"/></svg><div>考试问法：给一张 IR 谱，指出 O–H / C=O 峰位。</div></div>
+    <ul>
+      <li>采分点：写<b>波数范围</b> + <b>峰形</b>（宽钝 / 尖）</li>
+      <li>易错：O–H 在 3300 附近又宽又钝，别认成 C–H</li>
+    </ul>
+  </div>
+
+  <!-- ===== ⑤ 自测：交互题，点了立刻反馈 ===== -->
+  <div class="card">
+    <h2><svg class="icon"><use href="#i-help"/></svg>自测</h2>
+    <div class="quiz" data-answered="">
+      <p><b>1.</b> 3300 cm⁻¹ 附近一个又宽又钝的峰，最可能是？</p>
+      <button class="opt" data-correct="0" data-why="C–H 在 2800–3100，通常是尖峰，不宽钝。">A. C–H 伸缩</button>
+      <button class="opt" data-correct="1" data-why="对。O–H 伸缩在 3200–3600，氢键让它又宽又钝。">B. O–H 伸缩</button>
+      <button class="opt" data-correct="0" data-why="C=O 在 1650–1750，不在 3300。">C. C=O 伸缩</button>
+      <button class="opt" data-correct="0" data-why="C≡C 在 2100–2260，而且很弱。">D. C≡C 伸缩</button>
+      <div class="feedback" hidden></div>
+    </div>
+  </div>
+
+  <!-- 答案揭晓（可选） -->
+  <div class="card">
+    <button data-reveal>看答案</button>
+    <div class="reveal-body" hidden><p>O–H：3200–3600 cm⁻¹，宽钝峰。</p></div>
+  </div>
+
+  <footer>看完了 → 回终端，答 3 道题</footer>
+</div>
+
+<script>
+document.querySelectorAll('[data-steps]').forEach(function(s){
+  var items=[].slice.call(s.querySelectorAll('.step')), i=0;
+  function show(){items.forEach(function(el,k){el.hidden=k!==i});
+    s.querySelector('[data-count]').textContent=(i+1)+' / '+items.length}
+  s.querySelector('[data-prev]').onclick=function(){i=Math.max(0,i-1);show()};
+  s.querySelector('[data-next]').onclick=function(){i=Math.min(items.length-1,i+1);show()};
+});
+document.querySelectorAll('.quiz').forEach(function(q){
+  q.querySelectorAll('.opt').forEach(function(opt){
+    opt.addEventListener('click',function(){
+      if(q.dataset.answered)return; q.dataset.answered='1';
+      var right=opt.dataset.correct==='1';
+      opt.classList.add(right?'ok':'bad');
+      q.querySelectorAll('.opt').forEach(function(o){if(o.dataset.correct==='1')o.classList.add('ok')});
+      var fb=q.querySelector('.feedback');
+      fb.hidden=false; fb.textContent=(right?'✓ ':'✗ ')+(opt.dataset.why||'');
+    });
+  });
+});
+document.querySelectorAll('[data-reveal]').forEach(function(b){
+  b.onclick=function(){var el=b.parentNode.querySelector('.reveal-body');el.hidden=!el.hidden;
+    b.textContent=el.hidden?'看答案':'收起'};
+});
+document.querySelectorAll('[data-slider]').forEach(function(r){
+  var box=r.closest('.slider-demo');
+  r.oninput=function(){
+    box.querySelector('[data-out]').textContent=r.value;
+    box.querySelector('[data-readout]').textContent=1715-Number(r.value)*25;
+  };
+});
+</script>
+</body>
+</html>
