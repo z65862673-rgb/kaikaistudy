@@ -22,23 +22,24 @@
   }
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:28px 20px 72px}
+.wrap{max-width:880px;margin:0 auto;padding:24px 20px 68px}
 .icon{width:1.15em;height:1.15em;vertical-align:-.18em;fill:none;stroke:currentColor;
   stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px;box-shadow:var(--shadow);margin:16px 0}
-h1{font-size:26px;line-height:1.3;margin:6px 0 10px}
+  padding:20px 22px;box-shadow:var(--shadow);margin:18px 0}
+h1{font-size:25px;line-height:1.3;margin:6px 0 10px}
 h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 p{margin:.5em 0}
-.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
-  font-size:13px;background:var(--primary-soft);color:var(--primary)}
+  font-size:13px;background:var(--primary-soft);color:var(--primary);border:1px solid transparent}
 .pill.accent{background:var(--accent-soft);color:var(--accent)}
-.pill.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
-.hl{background:var(--accent-soft);color:var(--accent);padding:0 4px;border-radius:4px}
+.pill.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.hl{background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px}
 .callout{display:flex;gap:10px;padding:12px 14px;border-radius:10px;margin:12px 0;background:var(--primary-soft)}
 .callout.accent{background:var(--accent-soft)}
 .callout.bad{background:var(--bad-soft)}
@@ -51,21 +52,35 @@ button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(-
   border-radius:10px;padding:6px 14px}
 button:hover{border-color:var(--primary);color:var(--primary)}
 button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
-.quiz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border-radius:10px;
+.quiz{margin:14px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.quiz:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.quiz .opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 14px;border-radius:10px;
   border:1px solid var(--line);background:var(--card)}
 .quiz .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
 .quiz .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.feedback{margin-top:8px;font-size:15px}
-.reveal-body[hidden]{display:none}
-.slider-demo input[type=range]{width:100%}
+.quiz .opt.chosen{box-shadow:0 0 0 2px var(--primary)}
+.feedback{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14.5px}
+.feedback .fb-head{font-weight:600;margin-bottom:4px}
+.feedback .fb-tip{font-size:13px;color:var(--muted);margin-top:4px}
+.slider-demo input[type=range]{width:100%;accent-color:var(--primary)}
 .readout{font-variant-numeric:tabular-nums;font-weight:600;color:var(--primary)}
 .struct svg,.spectrum svg{width:100%;height:auto;display:block;background:var(--card);
   border:1px solid var(--line);border-radius:10px}
 .struct text,.spectrum text{fill:var(--ink);font:13px system-ui,sans-serif}
+.struct .bond{stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;fill:none}
+.struct .bond.hl-bond{stroke:var(--accent);stroke-width:2.8}
+.struct .atom-halo{fill:var(--card)}
+.struct .atom-txt{font:700 14px system-ui,sans-serif;fill:var(--ink)}
+.struct .atom-txt.hetero{fill:var(--primary)}
+.struct .atom-txt.accent{fill:var(--accent)}
+.struct .hl-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3;opacity:.75}
+.struct .note-line{stroke:var(--accent);stroke-width:1.2;fill:none}
+.struct .note-txt{fill:var(--accent);font:600 12px system-ui,sans-serif}
 .spectrum .axis{stroke:var(--muted);stroke-width:1.2;fill:none}
 .spectrum .curve{stroke:var(--primary);stroke-width:2;fill:none}
-.spectrum .peak-label{fill:var(--accent);font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
-.spectrum .zone{fill:var(--accent-soft);opacity:.55}
+.spectrum .peak-label{fill:var(--accent);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.spectrum .badge-txt{fill:var(--muted);font-size:11.5px}
+.caption{font-size:13px;color:var(--muted);margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 th{color:var(--muted);font-weight:600}
@@ -85,36 +100,39 @@ footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
 </svg>
 
 <div class="wrap">
-
   <div class="card">
     <div class="eyebrow">波谱解析 · 第 3 章 红外光谱</div>
     <h1>红外光谱：三个区，五个峰</h1>
     <div class="meta">
       <span class="pill"><svg class="icon"><use href="#i-target"/></svg>BP-03-01</span>
       <span class="pill accent"><svg class="icon"><use href="#i-clock"/></svg>示例页 · 教学示意</span>
-      <span class="pill ghost">本轮目标：给一张 IR 谱，能认出 O–H / C=O / C–O</span>
+      <span class="pill ghost">本轮目标：给一张 IR 谱，准确认出 O–H / C=O / C–O 并区分酸与酯</span>
     </div>
   </div>
 
   <!-- ① 直觉 -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-lightbulb"/></svg>先有个感觉</h2>
-    <p>红外谱就是一张<mark class="hl">按键记录</mark>：分子里每个化学键都有自己的「键位」（波数），吸了多少红外光，就在那个位置记一笔——峰越深，这个键越「响」。</p>
+    <p>红外谱就是一张<mark class="hl">按键记录</mark>：每个化学键都有专属波数，吸收了红外光就在那个位置向下扎出一个峰。</p>
   </div>
 
-  <!-- ② 原理 -->
+  <!-- ② 原理：乙酸真实键线式 + 准确 IR 谱图 -->
   <div class="card">
-    <h2><svg class="icon"><use href="#i-branch"/></svg>原理：一张乙酸的红外谱</h2>
-    <div class="spectrum">
-      <svg id="ir" viewBox="0 0 800 340" role="img" aria-label="乙酸红外光谱示意"></svg>
+    <h2><svg class="icon"><use href="#i-branch"/></svg>原理：看结构，再看乙酸 IR 谱</h2>
+    <div class="compare" style="margin-bottom:12px">
+      <div class="struct"><svg id="chem-acid" role="img" aria-label="乙酸键线式结构图"></svg></div>
+      <div class="struct"><svg id="chem-ester" role="img" aria-label="乙酸乙酯键线式结构图"></svg></div>
     </div>
-    <p style="font-size:13px;color:var(--muted)">教学示意：峰位按乙酸（CH₃COOH）的常见特征吸收画，峰形做了简化；考试以教材谱图为准。</p>
+    <div class="spectrum">
+      <svg id="ir" role="img" aria-label="乙酸红外光谱教学示意"></svg>
+    </div>
+    <p class="caption">教学示意：按乙酸二聚体特征吸收绘制（O–H 宽带覆盖 2500–3300 cm⁻¹，叠加 sp³ C–H 峰）；考试以教材谱图为准。</p>
 
     <div class="steps" data-steps>
-      <div class="step"><p><b>①</b> 横轴：波数 cm⁻¹，<mark class="hl">左 4000 → 右 400</mark>。纵轴：透过率 %T，<b>峰是朝下的</b>。</p></div>
-      <div class="step" hidden><p><b>②</b> 4000–2500 那一大坨宽峰：羧酸的 <b>O–H 伸缩</b>（氢键让峰又宽又钝，还盖住 C–H）。</p></div>
-      <div class="step" hidden><p><b>③</b> 1710 的尖峰：<b>C=O 伸缩</b>。羧酸的 C=O 在 1710 左右，比酯（~1740）低。</p></div>
-      <div class="step" hidden><p><b>④</b> 1280：<b>C–O 伸缩</b>；930：O–H 面外弯曲。1500 以右就是<b>指纹区</b>。</p></div>
+      <div class="step"><p><b>①</b> 横轴波数 <mark class="hl">左 4000 → 右 400 cm⁻¹</mark>，纵轴透过率 %T，<b>吸收峰向下</b>。</p></div>
+      <div class="step" hidden><p><b>②</b> 2500–3300 极宽峰：羧酸 <b>O–H 伸缩</b>（强氢键二聚体让它宽到盖住 2950 的 C–H）。</p></div>
+      <div class="step" hidden><p><b>③</b> 1710 强尖峰：<b>C=O 伸缩</b>；比酯类（~1740）更低，因为羧酸氢键拉弱双键。</p></div>
+      <div class="step" hidden><p><b>④</b> 1280 强峰为 <b>C–O 伸缩</b>，930 为 O–H 面外弯曲；1500 以右即<b>指纹区</b>。</p></div>
       <div class="controls">
         <button data-prev>← 上一步</button>
         <span data-count>1 / 4</span>
@@ -123,29 +141,27 @@ footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
     </div>
   </div>
 
-  <!-- ②b 滑块：共轭对 C=O 的影响 -->
+  <!-- ②b 交互滑块：共轭效应 -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-branch"/></svg>拉一拉：共轭把 C=O 往哪拉？</h2>
     <div class="slider-demo">
-      <label>共轭程度：<span class="readout" data-out>0</span>（0 = 饱和酮，3 = 强共轭）</label>
-      <input type="range" min="0" max="3" value="0" data-slider>
-      <p>酮的 C=O 吸收：<span class="readout" data-readout>1715</span> cm⁻¹</p>
+      <label>共轭程度：<span class="readout" data-out>0</span>（0 = 饱和酮，2 = 二烯酮/芳酮强共轭）</label>
+      <input type="range" min="0" max="2" value="0" data-slider>
+      <p>酮的 C=O 吸收：<span class="readout" data-readout>1715</span> cm⁻¹（<span data-desc>基准饱和脂肪酮</span>）</p>
     </div>
-    <p>共轭越强 → 电子云越分散 → 双键性变弱 → 频率<b>越低</b>（每个共轭约降 15–30 cm⁻¹）。</p>
+    <p>共轭越强 → 电子云离域 → C=O 双键性减弱 → 吸收向<mark class="hl">低波数</mark>移动（约降 20–30 cm⁻¹）。</p>
   </div>
 
   <!-- ③ 对照 -->
   <div class="card">
-    <h2><svg class="icon"><use href="#i-columns"/></svg>对照：两个区各管什么</h2>
+    <h2><svg class="icon"><use href="#i-columns"/></svg>对照：两对必考易混点</h2>
     <div class="compare">
-      <div><strong>官能团区 4000–1500</strong>
-        <p>认「<b>有什么基团</b>」：O–H、N–H、C–H、C≡C、C=O、C=C</p></div>
-      <div class="diff"><strong>指纹区 1500–650</strong>
-        <p>认「<b>是哪一个化合物</b>」：整张谱像指纹，逐一比对</p></div>
+      <div><strong>官能团区 4000–1500</strong><p>认「<b>有什么基团</b>」：O–H、N–H、C–H、C≡C、C=O、C=C</p></div>
+      <div class="diff"><strong>指纹区 1500–650</strong><p>认「<b>是哪一个化合物</b>」：C–O、C–C、弯曲振动，逐一比对</p></div>
     </div>
     <div class="compare" style="margin-top:12px">
-      <div><strong>醇的 O–H</strong><p>3200–3600，宽钝<br>（游离时更尖）</p></div>
-      <div class="diff"><strong>羧酸的 O–H</strong><p>2500–3300，<b>更宽</b>，常盖住 C–H<br>还带 C=O 1710</p></div>
+      <div><strong>醇 / 酚 O–H</strong><p>3200–3600 cm⁻¹，宽钝峰<br>（与 2950 的 C–H 分开）</p></div>
+      <div class="diff"><strong>羧酸 O–H</strong><p>2500–3300 cm⁻¹，<b>极宽</b>，常盖住 C–H<br>且必配 C=O ~1710</p></div>
     </div>
   </div>
 
@@ -155,45 +171,44 @@ footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
     <table>
       <tr><th>基团</th><th>波数 cm⁻¹</th><th>峰形</th></tr>
       <tr><td>O–H（醇 / 酚）</td><td>3200–3600</td><td>宽钝</td></tr>
-      <tr><td>O–H（羧酸）</td><td>2500–3300</td><td>很宽</td></tr>
-      <tr><td>C–H（sp³）</td><td>2800–3000</td><td>尖</td></tr>
-      <tr><td>C=O（酮 / 酸 / 酯）</td><td>1650–1750</td><td>强、尖</td></tr>
-      <tr><td>C–O（醇 / 醚 / 酯）</td><td>1000–1300</td><td>强</td></tr>
+      <tr><td>O–H（羧酸）</td><td>2500–3300</td><td>极宽（盖住 C–H）</td></tr>
+      <tr><td>C–H（sp³ / sp²）</td><td>&lt;3000 / &gt;3000</td><td>尖（3000 为分界线）</td></tr>
+      <tr><td>C=O（酯 / 酮 / 酸 / 酰胺）</td><td>1740 / 1715 / 1710 / 1660</td><td>强、尖</td></tr>
+      <tr><td>C–O（醇 / 醚 / 酯 / 酸）</td><td>1000–1300</td><td>强</td></tr>
     </table>
     <div class="callout accent"><svg class="icon"><use href="#i-alert"/></svg>
-      <div>考试问法：给谱图 → 写「<b>波数范围 + 峰形 + 基团</b>」三段，缺一段扣分。</div></div>
+      <div>答题模板：按「<b>波数范围 + 峰形/强度 + 归属基团</b>」三段写，缺项扣分。</div></div>
     <div class="callout bad"><svg class="icon"><use href="#i-alert"/></svg>
-      <div>易错：3300 的宽峰别认成 C–H；C–H 在 3000 附近，而且是尖的。</div></div>
+      <div>易错：3300 宽钝峰是醇/酚 O–H，别错当 3300 尖峰的炔氢 ≡C–H 或 2950 尖峰的 sp³ C–H。</div></div>
   </div>
 
   <!-- ⑤ 自测 -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-help"/></svg>自测</h2>
 
-    <div class="quiz" data-answered="">
-      <p><b>1.</b> 3300 cm⁻¹ 附近一个又宽又钝的峰，最可能是？</p>
-      <button class="opt" data-correct="0" data-why="C–H 在 2800–3100，通常是尖峰，不宽钝。">A. C–H 伸缩</button>
-      <button class="opt" data-correct="1" data-why="对。O–H 伸缩在 3200–3600，氢键让它又宽又钝。">B. O–H 伸缩</button>
-      <button class="opt" data-correct="0" data-why="C=O 在 1650–1750，不在 3300。">C. C=O 伸缩</button>
-      <button class="opt" data-correct="0" data-why="C≡C 在 2100–2260，而且一般很弱。">D. C≡C 伸缩</button>
+    <div class="quiz">
+      <p><b>1.</b> 3350 cm⁻¹ 附近出现一个又宽又钝的强吸收峰，最可能是？</p>
+      <button class="opt" data-correct="0" data-why="饱和 C–H 在 2850–2960 cm⁻¹ 且为尖峰，不在 3350 且不宽钝。">A. sp³ C–H 伸缩</button>
+      <button class="opt" data-correct="1" data-why="对。缔合醇/酚 O–H 在 3200–3600 cm⁻¹，分子间氢键使其又宽又钝。">B. 醇/酚 O–H 伸缩</button>
+      <button class="opt" data-correct="0" data-why="炔氢 ≡C–H 虽在 ~3300 cm⁻¹，但峰形尖锐，绝不宽钝。">C. 末端炔 ≡C–H 伸缩</button>
+      <button class="opt" data-correct="0" data-why="C=O 在 1650–1750 cm⁻¹，远离 3350。">D. C=O 伸缩</button>
       <div class="feedback" hidden></div>
     </div>
 
-    <div class="quiz" data-answered="">
-      <p><b>2.</b> 一张谱：1710 有强尖峰、2500–3300 一大片宽峰。最可能是什么？</p>
-      <button class="opt" data-correct="0" data-why="酯的 C=O 在 1740 附近，而且没有羧酸那种 2500–3300 的宽 O–H。">A. 乙酸乙酯</button>
-      <button class="opt" data-correct="1" data-why="对。羧酸 = C=O 1710 + O–H 2500–3300 宽峰。">B. 乙酸</button>
-      <button class="opt" data-correct="0" data-why="乙醇有 O–H，但没有 C=O 强峰。">C. 乙醇</button>
-      <button class="opt" data-correct="0" data-why="苯甲酸甲酯是酯：C=O 在 1720–1750，没有宽 O–H。">D. 苯甲酸甲酯</button>
+    <div class="quiz">
+      <p><b>2.</b> 某未知物 IR：1710 强尖峰，2500–3300 极宽吸收带覆盖 C–H。最可能是？</p>
+      <button class="opt" data-correct="0" data-why="乙酸乙酯为酯类：C=O 在 ~1740 cm⁻¹，且完全没有 2500–3300 的宽 O–H。">A. 乙酸乙酯</button>
+      <button class="opt" data-correct="1" data-why="对。2500–3300 极宽 O–H + 1710 C=O 是羧酸（如乙酸）的标志性双联证。">B. 乙酸</button>
+      <button class="opt" data-correct="0" data-why="乙醇有 3350 醇 O–H，但无 1710 的 C=O 强峰。">C. 乙醇</button>
+      <button class="opt" data-correct="0" data-why="丙酮有 ~1715 C=O，但无 2500–3300 的宽 O–H。">D. 丙酮</button>
       <div class="feedback" hidden></div>
     </div>
   </div>
 
-  <footer>看完了 → 回终端，答 3 道题</footer>
+  <footer>看完了 → 回终端输入「考我」，完成本轮 3–5 道实战通关题</footer>
 </div>
 
 <script>
-/* ---------- 交互：分步 ---------- */
 document.querySelectorAll('[data-steps]').forEach(function(s){
   var items=[].slice.call(s.querySelectorAll('.step')), i=0;
   function show(){items.forEach(function(el,k){el.hidden=k!==i});
@@ -201,64 +216,141 @@ document.querySelectorAll('[data-steps]').forEach(function(s){
   s.querySelector('[data-prev]').onclick=function(){i=Math.max(0,i-1);show()};
   s.querySelector('[data-next]').onclick=function(){i=Math.min(items.length-1,i+1);show()};
 });
-/* ---------- 交互：测验 ---------- */
 document.querySelectorAll('.quiz').forEach(function(q){
-  q.querySelectorAll('.opt').forEach(function(opt){
+  var opts=[].slice.call(q.querySelectorAll('.opt')), fb=q.querySelector('.feedback');
+  opts.forEach(function(opt){
     opt.addEventListener('click',function(){
-      if(q.dataset.answered)return; q.dataset.answered='1';
+      if(!q.dataset.answered){
+        q.dataset.answered='1';
+        opts.forEach(function(o){if(o.dataset.correct==='1')o.classList.add('ok');else if(o===opt)o.classList.add('bad')});
+      }
+      opts.forEach(function(o){o.classList.remove('chosen')}); opt.classList.add('chosen');
       var right=opt.dataset.correct==='1';
-      opt.classList.add(right?'ok':'bad');
-      q.querySelectorAll('.opt').forEach(function(o){if(o.dataset.correct==='1')o.classList.add('ok')});
-      var fb=q.querySelector('.feedback');
-      fb.hidden=false; fb.textContent=(right?'✓ ':'✗ ')+(opt.dataset.why||'');
+      fb.hidden=false;
+      fb.innerHTML='<div class="fb-head">'+(right?'✓ 正确：':'✗ 解析：')+(opt.dataset.why||'')+'</div>'
+        +'<div class="fb-tip">提示：点任意其他选项可查看逐项排错理由。</div>';
     });
   });
 });
-/* ---------- 交互：滑块 ---------- */
 document.querySelectorAll('[data-slider]').forEach(function(r){
-  var box=r.closest('.slider-demo');
+  var box=r.closest('.slider-demo'), labels=['基准饱和脂肪酮','α,β-不饱和酮（降约 25 cm⁻¹）','双共轭 / 芳酮（降约 50 cm⁻¹）'];
   r.oninput=function(){
-    box.querySelector('[data-out]').textContent=r.value;
-    box.querySelector('[data-readout]').textContent=1715-Number(r.value)*25;
+    var v=Number(r.value);
+    box.querySelector('[data-out]').textContent=v;
+    box.querySelector('[data-readout]').textContent=1715-v*25;
+    box.querySelector('[data-desc]').textContent=labels[v];
   };
 });
-/* ---------- 画 IR 谱图（JS 生成，坐标轴：左 4000 → 右 400） ---------- */
-(function(){
-  var svg=document.getElementById('ir'), NS='http://www.w3.org/2000/svg';
-  var W=800,H=340,L=64,R=772,T=46,B=282;
-  function x(w){return L+(4000-w)/(4000-400)*(R-L)}
-  function y(t){return T+(100-t)/100*(B-T)}
-  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
-  // 指纹区底色
-  svg.appendChild(el('rect',{x:x(1500),y:T,width:x(400)-x(1500),height:B-T,fill:'var(--accent-soft)',opacity:.45}));
-  // 坐标轴
-  svg.appendChild(el('path',{d:'M'+L+' '+T+' V'+B+' H'+R,class:'axis'}));
-  [4000,3000,2000,1500,1000,500].forEach(function(w){
-    svg.appendChild(el('line',{x1:x(w),y1:B,x2:x(w),y2:B+5,class:'axis'}));
-    var t=el('text',{x:x(w),y:B+20,'text-anchor':'middle'});t.textContent=w;svg.appendChild(t);
-  });
-  var t1=el('text',{x:(L+R)/2,y:H-8,'text-anchor':'middle'});t1.textContent='波数 / cm⁻¹';svg.appendChild(t1);
-  var t2=el('text',{x:16,y:(T+B)/2,'text-anchor':'middle',transform:'rotate(-90 16 '+((T+B)/2)+')'});
-  t2.textContent='透过率 %T';svg.appendChild(t2);
-  // 峰：wn 峰位，d 深度，w 宽度
-  var peaks=[{wn:3300,d:46,w:230,label:'O–H 3300'},{wn:1710,d:58,w:26,label:'C=O 1710'},
-             {wn:1280,d:52,w:34,label:'C–O 1280'},{wn:930,d:38,w:30,label:'O–H 930'}];
-  var pts=[];
-  for(var w=4000;w>=400;w-=4){
-    var T0=96;
-    peaks.forEach(function(p){T0-=p.d*Math.exp(-Math.pow((w-p.wn)/p.w,2))});
-    pts.push(x(w).toFixed(1)+','+y(Math.max(2,T0)).toFixed(1));
+
+/* 内置渲染引擎（与 assets/lesson-template.html 一致） */
+var KaikaiPlot=(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+  function ir(target,peaks,opts){
+    opts=opts||{}; var W=800,H=320,L=62,R=774,T=32,B=266, s=document.querySelector(target);
+    s.innerHTML=''; s.setAttribute('viewBox','0 0 '+W+' '+H);
+    var x=function(w){return L+(4000-w)/3600*(R-L)}, y=function(t){return T+(100-t)/100*(B-T)};
+    s.appendChild(el('rect',{x:x(1500),y:T,width:x(400)-x(1500),height:B-T,fill:'var(--accent-soft)',opacity:.45}));
+    s.appendChild(el('path',{d:'M'+L+' '+T+' V'+B+' H'+R,class:'axis'}));
+    [4000,3500,3000,2500,2000,1500,1000,500].forEach(function(w){
+      s.appendChild(el('line',{x1:x(w),y1:B,x2:x(w),y2:B+5,class:'axis'}));
+      s.appendChild(el('text',{x:x(w),y:B+20,'text-anchor':'middle'},String(w)));
+    });
+    s.appendChild(el('text',{x:(L+R)/2,y:H-8,'text-anchor':'middle'},'波数 / cm⁻¹（左高右低）'));
+    s.appendChild(el('text',{x:18,y:(T+B)/2,'text-anchor':'middle',transform:'rotate(-90 18 '+((T+B)/2)+')'},'透过率 %T'));
+    var pts=[];
+    for(var w=4000;w>=400;w-=4){
+      var T0=95;
+      peaks.forEach(function(p){
+        var d=p.depth||45, wd=p.width||30, dw=(w-p.wn)/wd;
+        if(p.shape==='broad'||p.shape==='acid-oh') T0-=d*Math.exp(-dw*dw);
+        else T0-=d/(1+dw*dw);
+      });
+      pts.push(x(w).toFixed(1)+','+y(Math.max(5,T0)).toFixed(1));
+    }
+    s.appendChild(el('polyline',{points:pts.join(' '),class:'curve'}));
+    var sorted=peaks.slice().sort(function(a,b){return b.wn-a.wn}), prevX=-999, row=0;
+    sorted.forEach(function(p){
+      if(!p.label)return;
+      var px=x(p.wn), tipY=y(Math.max(8,95-(p.depth||45)));
+      if(Math.abs(px-prevX)<82) row=(row+1)%2; else row=0;
+      prevX=px;
+      var ly=Math.min(B-10,tipY+18+row*16);
+      s.appendChild(el('line',{x1:px,y1:tipY+3,x2:px,y2:ly-11,stroke:'var(--accent)','stroke-width':1.1}));
+      s.appendChild(el('text',{x:px,y:ly,'text-anchor':'middle',class:'peak-label'},p.label));
+    });
+    s.appendChild(el('text',{x:x(950),y:T+16,'text-anchor':'middle',class:'badge-txt'},'指纹区 1500–650'));
+    s.appendChild(el('text',{x:W-16,y:20,'text-anchor':'end',class:'badge-txt'},opts.source||'教学示意'));
   }
-  svg.appendChild(el('polyline',{points:pts.join(' '),class:'curve'}));
-  // 峰标注
-  peaks.forEach(function(p,i){
-    var px=x(p.wn), py=y(96-p.d);
-    svg.appendChild(el('line',{x1:px,y1:py-6,x2:px,y2:py-26,stroke:'var(--accent)','stroke-width':1}));
-    var t=el('text',{x:px,y:py-30,'text-anchor':'middle',class:'peak-label'});
-    t.textContent=p.label;svg.appendChild(t);
-  });
-  var z=el('text',{x:x(1000),y:B-12,'text-anchor':'middle',class:'peak-label'});z.textContent='指纹区 1500–650';svg.appendChild(z);
+  return {ir:ir};
 })();
+
+var KaikaiChem=(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+  function fmt(s){return String(s).replace(/([A-Za-z\)])(\d+)/g,function(_,a,d){return a+d.replace(/\d/g,function(c){return SUB[c]})})}
+  function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+  function create(target,W,H){
+    var s=document.querySelector(target); s.innerHTML=''; s.setAttribute('viewBox','0 0 '+W+' '+H);
+    var gBg=el('g',{}), gBond=el('g',{}), gAtom=el('g',{}), gNote=el('g',{});
+    s.appendChild(gBg); s.appendChild(gBond); s.appendChild(gAtom); s.appendChild(gNote);
+    function step(p,deg,len){var r=deg*Math.PI/180,L=len||46;return {x:p.x+Math.cos(r)*L,y:p.y+Math.sin(r)*L}}
+    function bond(p1,p2,type,opts){
+      opts=opts||{}; var cls='bond'+(opts.hl?' hl-bond':'');
+      var dx=p2.x-p1.x, dy=p2.y-p1.y, len=Math.hypot(dx,dy)||1, nx=-dy/len, ny=dx/len;
+      if(type===2){var o=3.2;
+        gBond.appendChild(el('line',{x1:p1.x+nx*o,y1:p1.y+ny*o,x2:p2.x+nx*o,y2:p2.y+ny*o,class:cls}));
+        gBond.appendChild(el('line',{x1:p1.x-nx*o,y1:p1.y-ny*o,x2:p2.x-nx*o,y2:p2.y-ny*o,class:cls}));
+      }else gBond.appendChild(el('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,class:cls}));
+    }
+    function atom(p,label,opts){
+      opts=opts||{}; var txt=fmt(label), rw=Math.max(18,txt.length*9.5+6);
+      gAtom.appendChild(el('rect',{x:p.x-rw/2,y:p.y-10,width:rw,height:20,rx:5,class:'atom-halo'}));
+      gAtom.appendChild(el('text',{x:p.x,y:p.y+5,'text-anchor':'middle',class:'atom-txt'+(opts.accent?' accent':(/[ON]/.test(label)?' hetero':''))},txt));
+    }
+    function bondTo(p,deg,label,type,opts){var np=step(p,deg,(opts&&opts.len)||44);bond(p,np,type||1,opts);if(label)atom(np,label,opts);return np}
+    function highlight(p,r,label,dx,dy){
+      gBg.appendChild(el('circle',{cx:p.x,cy:p.y,r:r||20,class:'hl-zone'}));
+      var tx=p.x+(dx||0), ty=p.y+(dy||-(r||20)-12);
+      gNote.appendChild(el('line',{x1:p.x,y1:p.y+(dy>0?(r||20):-(r||20)),x2:tx,y2:ty+(dy>0?-12:4),class:'note-line'}));
+      gNote.appendChild(el('text',{x:tx,y:ty,'text-anchor':'middle',class:'note-txt'},label));
+    }
+    function title(txt){gNote.appendChild(el('text',{x:W/2,y:H-8,'text-anchor':'middle',class:'badge-txt'},txt))}
+    return {bondTo:bondTo,atom:atom,highlight:highlight,title:title};
+  }
+  return {create:create};
+})();
+
+/* 绘制乙酸（有 O–H 宽带 + C=O 1710）与乙酸乙酯（无 O–H，C=O 1740）键线式 */
+(function(){
+  var c1=KaikaiChem.create('#chem-acid',360,185);
+  var c0={x:165,y:115};
+  c1.bondTo(c0,150,'CH3',1);
+  var o1=c1.bondTo(c0,-90,'O',2,{hl:true});
+  var oh=c1.bondTo(c0,30,'OH',1,{hl:true,accent:true});
+  c1.highlight(oh,20,'O–H 2500–3300 极宽',26,-36);
+  c1.highlight(o1,18,'C=O ~1710',-56,-8);
+  c1.title('乙酸（羧酸：双键+羟基全齐）');
+
+  var c2=KaikaiChem.create('#chem-ester',360,185);
+  var e0={x:135,y:115};
+  c2.bondTo(e0,150,'CH3',1);
+  var eo=c2.bondTo(e0,-90,'O',2,{hl:true});
+  var eo2=c2.bondTo(e0,30,'O',1);
+  var ec=c2.bondTo(eo2,-30,null,1);
+  c2.bondTo(ec,30,'CH3',1);
+  c2.highlight(eo,18,'C=O ~1740（更高）',52,-12);
+  c2.title('乙酸乙酯（无 O–H，2500–3300 干净）');
+})();
+
+/* 绘制准确乙酸 IR 谱（羧酸 O–H 位于 2500–3300，居中 ~2980 并叠加 sp³ C–H 尖肩） */
+KaikaiPlot.ir('#ir',[
+  {wn:2980,depth:46,width:280,shape:'acid-oh',label:'羧酸 O–H 2500–3300'},
+  {wn:2940,depth:16,width:22,shape:'sharp'},
+  {wn:1710,depth:62,width:24,shape:'sharp',label:'C=O 1710'},
+  {wn:1280,depth:52,width:32,shape:'sharp',label:'C–O 1280'},
+  {wn:930,depth:36,width:28,shape:'sharp',label:'O–H 弯曲 930'}
+],{source:'乙酸 IR · 教学示意'});
 </script>
 </body>
 </html>

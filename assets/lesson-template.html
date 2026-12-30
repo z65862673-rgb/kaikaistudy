@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- 微课模板：复制本文件后，把下面的示例文字全部换成当前考点的内容；五块结构（直觉 / 原理 / 对照 / 考点 / 自测）保持不动 -->
+<!-- kaikaiStudy 微课模板（100% 离线自包含，内置 KaikaiPlot 谱图引擎 + KaikaiChem 化学结构式引擎）
+用法：复制本文件，只改 <body> 里的五块内容与底部数据脚本；五块顺序（直觉 / 原理 / 对照 / 考点 / 自测）保持不动。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -26,21 +27,21 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:28px 20px 72px}
+.wrap{max-width:880px;margin:0 auto;padding:24px 20px 68px}
 .icon{width:1.15em;height:1.15em;vertical-align:-.18em;fill:none;stroke:currentColor;
   stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px;box-shadow:var(--shadow);margin:16px 0}
-h1{font-size:26px;line-height:1.3;margin:6px 0 10px}
+  padding:20px 22px;box-shadow:var(--shadow);margin:18px 0}
+h1{font-size:25px;line-height:1.3;margin:6px 0 10px}
 h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 p{margin:.5em 0}
-.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
   font-size:13px;background:var(--primary-soft);color:var(--primary);border:1px solid transparent}
 .pill.accent{background:var(--accent-soft);color:var(--accent)}
 .pill.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
-.hl{background:var(--accent-soft);color:var(--accent);padding:0 4px;border-radius:4px}
+.hl{background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px}
 .callout{display:flex;gap:10px;padding:12px 14px;border-radius:10px;margin:12px 0;
   background:var(--primary-soft);color:var(--ink)}
 .callout.accent{background:var(--accent-soft)}
@@ -52,27 +53,49 @@ p{margin:.5em 0}
 .steps .step[hidden]{display:none}
 .controls{display:flex;align-items:center;gap:10px;margin-top:10px}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:10px;padding:6px 14px}
+  border-radius:10px;padding:6px 14px;transition:border-color .15s,background .15s}
 button:hover{border-color:var(--primary);color:var(--primary)}
 button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
-.quiz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border-radius:10px;
+.quiz{margin:14px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.quiz:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.quiz .opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 14px;border-radius:10px;
   border:1px solid var(--line);background:var(--card)}
-.quiz .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
-.quiz .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.feedback{margin-top:8px;font-size:15px}
+.quiz .opt.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.quiz .opt.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.quiz .opt.chosen{box-shadow:0 0 0 2px var(--primary)}
+.feedback{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14.5px}
+.feedback .fb-head{font-weight:600;margin-bottom:4px}
+.feedback .fb-tip{font-size:13px;color:var(--muted);margin-top:4px}
 .reveal-body[hidden]{display:none}
-.slider-demo input[type=range]{width:100%}
+.slider-demo input[type=range]{width:100%;accent-color:var(--primary)}
 .readout{font-variant-numeric:tabular-nums;font-weight:600;color:var(--primary)}
 .struct svg,.spectrum svg{width:100%;height:auto;display:block;background:var(--card);
   border:1px solid var(--line);border-radius:10px}
 .struct text,.spectrum text{fill:var(--ink);font:13px system-ui,sans-serif}
+.struct .bond{stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;fill:none}
+.struct .bond.hl-bond{stroke:var(--accent);stroke-width:2.8}
+.struct .hbond{stroke:var(--primary);stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.struct .atom-halo{fill:var(--card)}
+.struct .atom-txt{font:700 14px system-ui,sans-serif;fill:var(--ink)}
+.struct .atom-txt.hetero{fill:var(--primary)}
+.struct .atom-txt.accent{fill:var(--accent)}
+.struct .hl-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3;opacity:.75}
+.struct .note-line{stroke:var(--accent);stroke-width:1.2;fill:none}
+.struct .note-txt{fill:var(--accent);font:600 12px system-ui,sans-serif}
 .spectrum .axis{stroke:var(--muted);stroke-width:1.2;fill:none}
+.spectrum .grid{stroke:var(--line);stroke-width:.8;stroke-dasharray:3 3;fill:none}
 .spectrum .curve{stroke:var(--primary);stroke-width:2;fill:none}
-.spectrum .peak-label{fill:var(--accent);font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.spectrum .curve-alt{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;fill:none}
+.spectrum .peak-label{fill:var(--accent);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.spectrum .badge-txt{fill:var(--muted);font-size:11.5px}
+.caption{font-size:13px;color:var(--muted);margin-top:6px}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
-.flow .node{padding:8px 12px;border-radius:10px;background:var(--primary-soft);border:1px solid var(--line)}
+.flow .node{padding:8px 12px;border-radius:10px;background:var(--primary-soft);border:1px solid var(--line);font-weight:500}
+.flow .node.accent{background:var(--accent-soft);border-color:var(--accent)}
 .flow .arrow{color:var(--muted)}
-.checklist label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{color:var(--muted);font-weight:600}
 footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
 @media (max-width:640px){.compare{grid-template-columns:1fr}}
 @media print{body{background:#fff}.card{box-shadow:none}}
@@ -93,120 +116,359 @@ footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
 </svg>
 
 <div class="wrap">
-
   <!-- ===== 标题卡：科目 · 章节 · 考点编号 · 本轮目标 · 距考试 N 天 ===== -->
   <div class="card">
     <div class="eyebrow">波谱解析 · 第 3 章 红外光谱</div>
-    <h1>红外光谱：先看三个区</h1>
+    <h1>替换成微课标题</h1>
     <div class="meta">
       <span class="pill"><svg class="icon"><use href="#i-target"/></svg>BP-03-01</span>
       <span class="pill accent"><svg class="icon"><use href="#i-clock"/></svg>距考试 6 天</span>
-      <span class="pill ghost">本轮目标：看到 IR 谱，能说出官能团区 / 指纹区各管什么</span>
+      <span class="pill ghost">本轮目标：替换成一句可验收目标</span>
     </div>
   </div>
 
-  <!-- ===== ① 直觉：生活类比，一句话 ===== -->
+  <!-- ===== ① 直觉 ===== -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-lightbulb"/></svg>先有个感觉</h2>
-    <p>把红外谱想成一张「<mark class="hl">按键记录</mark>」：每个化学键都有自己爱按的那个键——吸了多少能量，就记在对应位置。</p>
+    <p>用一句生活类比先建立直觉（每卡正文 ≤60 字）。</p>
   </div>
 
-  <!-- ===== ② 原理：机制图 / 结构图 / 分步 / 滑块 ===== -->
+  <!-- ===== ② 原理 ===== -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-branch"/></svg>原理</h2>
-
-    <!-- 分步演示 -->
+    <div class="spectrum"><svg id="demo-spec" viewBox="0 0 800 320" role="img" aria-label="谱图示意"></svg></div>
     <div class="steps" data-steps>
-      <div class="step"><p>第 1 步：分子吸收红外光 → 化学键振动（伸缩 / 弯曲）。</p></div>
-      <div class="step" hidden><p>第 2 步：不同键的振动频率不同 → 在谱图上落在不同波数。</p></div>
-      <div class="step" hidden><p>第 3 步：频率受共轭、氢键、诱导影响 → 峰位置会挪。</p></div>
+      <div class="step"><p><b>①</b> 第一步机制说明。</p></div>
+      <div class="step" hidden><p><b>②</b> 第二步机制说明。</p></div>
       <div class="controls">
         <button data-prev>← 上一步</button>
-        <span data-count>1 / 3</span>
+        <span data-count>1 / 2</span>
         <button data-next class="primary">下一步 →</button>
       </div>
     </div>
-
-    <!-- 滑块：参数 → 读数 -->
-    <div class="slider-demo">
-      <label>共轭程度：<span class="readout" data-out>0</span></label>
-      <input type="range" min="0" max="3" value="0" data-slider>
-      <p>羰基 C=O 吸收：<span class="readout" data-readout>1715</span> cm⁻¹</p>
-    </div>
   </div>
 
-  <!-- ===== ③ 对照：易混概念并排 ===== -->
+  <!-- ===== ③ 对照 ===== -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-columns"/></svg>对照</h2>
     <div class="compare">
-      <div><strong>官能团区</strong><p>4000–1500 cm⁻¹<br>认「有什么基团」</p></div>
-      <div class="diff"><strong>指纹区</strong><p>1500–650 cm⁻¹<br>认「是哪一个化合物」</p></div>
+      <div><strong>概念 A</strong><p>核心特征与数值范围</p></div>
+      <div class="diff"><strong>概念 B（易混点）</strong><p>关键差异高亮</p></div>
     </div>
   </div>
 
-  <!-- ===== ④ 考点：考什么 / 怎么答 ===== -->
+  <!-- ===== ④ 考点 ===== -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-target"/></svg>考点</h2>
-    <div class="callout accent"><svg class="icon"><use href="#i-alert"/></svg><div>考试问法：给一张 IR 谱，指出 O–H / C=O 峰位。</div></div>
+    <div class="callout accent"><svg class="icon"><use href="#i-alert"/></svg><div>考试问法与采分步骤。</div></div>
     <ul>
-      <li>采分点：写<b>波数范围</b> + <b>峰形</b>（宽钝 / 尖）</li>
-      <li>易错：O–H 在 3300 附近又宽又钝，别认成 C–H</li>
+      <li>采分点 1</li>
+      <li>易错陷阱 1</li>
     </ul>
   </div>
 
-  <!-- ===== ⑤ 自测：交互题，点了立刻反馈 ===== -->
+  <!-- ===== ⑤ 自测 ===== -->
   <div class="card">
     <h2><svg class="icon"><use href="#i-help"/></svg>自测</h2>
-    <div class="quiz" data-answered="">
-      <p><b>1.</b> 3300 cm⁻¹ 附近一个又宽又钝的峰，最可能是？</p>
-      <button class="opt" data-correct="0" data-why="C–H 在 2800–3100，通常是尖峰，不宽钝。">A. C–H 伸缩</button>
-      <button class="opt" data-correct="1" data-why="对。O–H 伸缩在 3200–3600，氢键让它又宽又钝。">B. O–H 伸缩</button>
-      <button class="opt" data-correct="0" data-why="C=O 在 1650–1750，不在 3300。">C. C=O 伸缩</button>
-      <button class="opt" data-correct="0" data-why="C≡C 在 2100–2260，而且很弱。">D. C≡C 伸缩</button>
+    <div class="quiz">
+      <p><b>1.</b> 示例选择题题干？</p>
+      <button class="opt" data-correct="0" data-why="错因：说明为何容易混淆。">A. 干扰项 1</button>
+      <button class="opt" data-correct="1" data-why="对。说明核心判据。">B. 正确项</button>
+      <button class="opt" data-correct="0" data-why="错因：说明排除依据。">C. 干扰项 2</button>
+      <button class="opt" data-correct="0" data-why="错因：说明排除依据。">D. 干扰项 3</button>
       <div class="feedback" hidden></div>
     </div>
   </div>
 
-  <!-- 答案揭晓（可选） -->
-  <div class="card">
-    <button data-reveal>看答案</button>
-    <div class="reveal-body" hidden><p>O–H：3200–3600 cm⁻¹，宽钝峰。</p></div>
-  </div>
-
-  <footer>看完了 → 回终端，答 3 道题</footer>
+  <footer>看完了 → 回终端输入「考我」，完成本轮 3–5 道实战通关题</footer>
 </div>
 
 <script>
+/* ===== 1. 通用交互（分步 / 测验 / 答案揭晓） ===== */
 document.querySelectorAll('[data-steps]').forEach(function(s){
   var items=[].slice.call(s.querySelectorAll('.step')), i=0;
-  function show(){items.forEach(function(el,k){el.hidden=k!==i});
-    s.querySelector('[data-count]').textContent=(i+1)+' / '+items.length}
-  s.querySelector('[data-prev]').onclick=function(){i=Math.max(0,i-1);show()};
-  s.querySelector('[data-next]').onclick=function(){i=Math.min(items.length-1,i+1);show()};
+  function show(){
+    items.forEach(function(el,k){el.hidden=k!==i});
+    var c=s.querySelector('[data-count]'); if(c)c.textContent=(i+1)+' / '+items.length;
+  }
+  var p=s.querySelector('[data-prev]'), n=s.querySelector('[data-next]');
+  if(p)p.onclick=function(){i=Math.max(0,i-1);show()};
+  if(n)n.onclick=function(){i=Math.min(items.length-1,i+1);show()};
+  show();
 });
 document.querySelectorAll('.quiz').forEach(function(q){
-  q.querySelectorAll('.opt').forEach(function(opt){
+  var opts=[].slice.call(q.querySelectorAll('.opt')), fb=q.querySelector('.feedback');
+  opts.forEach(function(opt){
     opt.addEventListener('click',function(){
-      if(q.dataset.answered)return; q.dataset.answered='1';
+      var first=!q.dataset.answered;
+      if(first){
+        q.dataset.answered='1';
+        opts.forEach(function(o){
+          if(o.dataset.correct==='1')o.classList.add('ok');
+          else if(o===opt)o.classList.add('bad');
+        });
+      }
+      opts.forEach(function(o){o.classList.remove('chosen')});
+      opt.classList.add('chosen');
       var right=opt.dataset.correct==='1';
-      opt.classList.add(right?'ok':'bad');
-      q.querySelectorAll('.opt').forEach(function(o){if(o.dataset.correct==='1')o.classList.add('ok')});
-      var fb=q.querySelector('.feedback');
-      fb.hidden=false; fb.textContent=(right?'✓ ':'✗ ')+(opt.dataset.why||'');
+      fb.hidden=false;
+      fb.innerHTML='<div class="fb-head">'+(right?'✓ 正确：':'✗ 解析：')+(opt.dataset.why||'')+'</div>'
+        +'<div class="fb-tip">提示：可点击任意其他选项逐个查看错因。</div>';
     });
   });
 });
 document.querySelectorAll('[data-reveal]').forEach(function(b){
-  b.onclick=function(){var el=b.parentNode.querySelector('.reveal-body');el.hidden=!el.hidden;
-    b.textContent=el.hidden?'看答案':'收起'};
-});
-document.querySelectorAll('[data-slider]').forEach(function(r){
-  var box=r.closest('.slider-demo');
-  r.oninput=function(){
-    box.querySelector('[data-out]').textContent=r.value;
-    box.querySelector('[data-readout]').textContent=1715-Number(r.value)*25;
+  b.onclick=function(){
+    var el=b.parentNode.querySelector('.reveal-body'); if(!el)return;
+    el.hidden=!el.hidden; b.textContent=el.hidden?'看答案':'收起';
   };
 });
+
+/* ===== 2. KaikaiPlot：内置离线谱图引擎（坐标轴方向代码锁死，防画反） ===== */
+var KaikaiPlot=(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+  function getSvg(t,w,h){var s=typeof t==='string'?document.querySelector(t):t;s.innerHTML='';s.setAttribute('viewBox','0 0 '+w+' '+h);return s}
+  function badge(s,W,txt){s.appendChild(el('text',{x:W-16,y:20,'text-anchor':'end',class:'badge-txt'},txt||'教学示意'))}
+
+  /* 红外 IR：横轴 4000 → 400 cm⁻¹（递减），纵轴 %T（峰向下），标注自动置于峰尖下方防撞线 */
+  function ir(target,peaks,opts){
+    opts=opts||{}; var W=800,H=320,L=62,R=774,T=32,B=266, s=getSvg(target,W,H);
+    var x=function(w){return L+(4000-w)/3600*(R-L)}, y=function(t){return T+(100-t)/100*(B-T)};
+    s.appendChild(el('rect',{x:x(1500),y:T,width:x(400)-x(1500),height:B-T,fill:'var(--accent-soft)',opacity:.45}));
+    s.appendChild(el('path',{d:'M'+L+' '+T+' V'+B+' H'+R,class:'axis'}));
+    [4000,3500,3000,2500,2000,1500,1000,500].forEach(function(w){
+      s.appendChild(el('line',{x1:x(w),y1:B,x2:x(w),y2:B+5,class:'axis'}));
+      s.appendChild(el('text',{x:x(w),y:B+20,'text-anchor':'middle'},String(w)));
+    });
+    s.appendChild(el('text',{x:(L+R)/2,y:H-8,'text-anchor':'middle'},'波数 / cm⁻¹（左高右低）'));
+    s.appendChild(el('text',{x:18,y:(T+B)/2,'text-anchor':'middle',transform:'rotate(-90 18 '+((T+B)/2)+')'},'透过率 %T'));
+    var pts=[];
+    for(var w=4000;w>=400;w-=4){
+      var T0=95;
+      peaks.forEach(function(p){
+        var d=p.depth||45, wd=p.width||30, dw=(w-p.wn)/wd;
+        if(p.shape==='broad'||p.shape==='acid-oh') T0-=d*Math.exp(-dw*dw);
+        else T0-=d/(1+dw*dw);
+      });
+      pts.push(x(w).toFixed(1)+','+y(Math.max(4,T0)).toFixed(1));
+    }
+    s.appendChild(el('polyline',{points:pts.join(' '),class:'curve'}));
+    var sorted=peaks.slice().sort(function(a,b){return b.wn-a.wn}), prevX=-999, row=0;
+    sorted.forEach(function(p){
+      if(!p.label)return;
+      var px=x(p.wn), tipY=y(Math.max(8,95-(p.depth||45)));
+      if(Math.abs(px-prevX)<82) row=(row+1)%2; else row=0;
+      prevX=px;
+      var ly=Math.min(B-10, tipY+18+row*16);
+      s.appendChild(el('line',{x1:px,y1:tipY+3,x2:px,y2:ly-11,stroke:'var(--accent)','stroke-width':1.1}));
+      s.appendChild(el('text',{x:px,y:ly,'text-anchor':'middle',class:'peak-label'},p.label));
+    });
+    s.appendChild(el('text',{x:x(950),y:T+16,'text-anchor':'middle',class:'badge-txt'},'指纹区 1500–650'));
+    badge(s,W,opts.source||'教学示意 · 峰形简化');
+  }
+
+  /* ¹H-NMR：横轴 δ ppm（左大 → 右 0），支持 s/d/t/q/dd/m/br 裂分 */
+  function nmr1h(target,signals,opts){
+    opts=opts||{}; var maxP=opts.maxPpm||10, minP=-0.4, W=800,H=300,L=48,R=772,T=36,B=248, s=getSvg(target,W,H);
+    var x=function(p){return L+(maxP-p)/(maxP-minP)*(R-L)};
+    s.appendChild(el('path',{d:'M'+L+' '+B+' H'+R,class:'axis'}));
+    for(var p=Math.floor(maxP);p>=0;p--){
+      s.appendChild(el('line',{x1:x(p),y1:B,x2:x(p),y2:B+5,class:'axis'}));
+      s.appendChild(el('text',{x:x(p),y:B+20,'text-anchor':'middle'},String(p)));
+    }
+    s.appendChild(el('text',{x:(L+R)/2,y:H-8,'text-anchor':'middle'},'化学位移 δ / ppm（左大右小，TMS=0）'));
+    var pat={s:[1],d:[1,1],t:[1,2,1],q:[1,3,3,1],dd:[1,1,1,1],m:[.5,.9,1,.8,.5]};
+    var list=signals.slice();
+    if(opts.showTMS!==false) list.push({ppm:0,mult:'s',h:0.6,label:'TMS',isTMS:true});
+    var prevX=-999, row=0;
+    list.sort(function(a,b){return b.ppm-a.ppm}).forEach(function(sig){
+      var cx=x(sig.ppm), hScale=Math.min(155,38+(sig.h||1)*26);
+      if(sig.mult==='br'){
+        var d='M'+(cx-18)+' '+B+' Q'+cx+' '+(B-hScale*1.2)+' '+(cx+18)+' '+B;
+        s.appendChild(el('path',{d:d,class:'curve'}));
+      }else{
+        var arr=pat[sig.mult]||[1], gap=(sig.j||7)*0.45, maxV=Math.max.apply(null,arr);
+        arr.forEach(function(v,k){
+          var lx=cx+(k-(arr.length-1)/2)*gap, lh=hScale*(v/maxV);
+          s.appendChild(el('line',{x1:lx,y1:B,x2:lx,y2:B-lh,stroke:sig.isTMS?'var(--muted)':'var(--primary)','stroke-width':1.8}));
+        });
+      }
+      if(sig.label){
+        if(Math.abs(cx-prevX)<78) row=(row+1)%2; else row=0;
+        prevX=cx;
+        var ty=Math.max(T+12, B-hScale-10-row*16);
+        s.appendChild(el('text',{x:cx,y:ty,'text-anchor':'middle',class:sig.isTMS?'badge-txt':'peak-label'},sig.label));
+      }
+    });
+    badge(s,W,opts.source||'教学示意 · ¹H-NMR');
+  }
+
+  /* ¹³C-NMR / DEPT-135：横轴 220 → 0 ppm（递减），opts.dept=true 时 CH3/CH 向上、CH2 向下 */
+  function nmr13c(target,peaks,opts){
+    opts=opts||{}; var maxP=opts.maxPpm||220, dept=!!opts.dept, W=800,H=300,L=48,R=772,T=34,B=248;
+    var base=dept?(T+B)/2:B, s=getSvg(target,W,H);
+    var x=function(p){return L+(maxP-p)/maxP*(R-L)};
+    s.appendChild(el('path',{d:'M'+L+' '+B+' H'+R,class:'axis'}));
+    if(dept) s.appendChild(el('path',{d:'M'+L+' '+base+' H'+R,class:'axis'}));
+    for(var p=200;p>=0;p-=20){
+      s.appendChild(el('line',{x1:x(p),y1:B,x2:x(p),y2:B+5,class:'axis'}));
+      s.appendChild(el('text',{x:x(p),y:B+20,'text-anchor':'middle'},String(p)));
+    }
+    s.appendChild(el('text',{x:(L+R)/2,y:H-8,'text-anchor':'middle'},dept?'DEPT-135 δ / ppm（CH₃/CH 向上，CH₂ 向下，Cq 不出峰）':'¹³C-NMR δ / ppm（左大右小）'));
+    peaks.forEach(function(pk){
+      var px=x(pk.ppm), h=pk.h||85;
+      if(dept && pk.type==='Cq'){
+        s.appendChild(el('line',{x1:px,y1:base-12,x2:px,y2:base+12,stroke:'var(--muted)','stroke-dasharray':'3 3'}));
+        s.appendChild(el('text',{x:px,y:base-16,'text-anchor':'middle',class:'badge-txt'},(pk.label||pk.ppm)+'(Cq无)'));
+      }else{
+        var down=dept && pk.type==='CH2', y2=down?base+h:base-h;
+        s.appendChild(el('line',{x1:px,y1:base,x2:px,y2:y2,stroke:down?'var(--accent)':'var(--primary)','stroke-width':2}));
+        if(pk.label) s.appendChild(el('text',{x:px,y:down?y2+14:y2-8,'text-anchor':'middle',class:'peak-label'},pk.label));
+      }
+    });
+    badge(s,W,opts.source||(dept?'教学示意 · DEPT-135':'教学示意 · ¹³C-NMR'));
+  }
+
+  /* 质谱 MS：横轴 m/z 递增，纵轴 相对丰度 0–100% */
+  function ms(target,peaks,opts){
+    opts=opts||{}; var maxM=opts.maxMz||Math.max.apply(null,peaks.map(function(p){return p.mz}))+20;
+    var W=800,H=300,L=60,R=772,T=34,B=248, s=getSvg(target,W,H);
+    var x=function(m){return L+m/maxM*(R-L)}, y=function(r){return B-r/100*(B-T)};
+    s.appendChild(el('path',{d:'M'+L+' '+T+' V'+B+' H'+R,class:'axis'}));
+    var step=maxM>160?20:10;
+    for(var m=0;m<=maxM;m+=step){
+      s.appendChild(el('line',{x1:x(m),y1:B,x2:x(m),y2:B+5,class:'axis'}));
+      s.appendChild(el('text',{x:x(m),y:B+20,'text-anchor':'middle'},String(m)));
+    }
+    s.appendChild(el('text',{x:(L+R)/2,y:H-8,'text-anchor':'middle'},'质荷比 m/z（递增）'));
+    s.appendChild(el('text',{x:18,y:(T+B)/2,'text-anchor':'middle',transform:'rotate(-90 18 '+((T+B)/2)+')'},'相对丰度 %'));
+    peaks.forEach(function(pk){
+      var px=x(pk.mz), py=y(pk.rel);
+      s.appendChild(el('line',{x1:px,y1:B,x2:px,y2:py,stroke:pk.highlight?'var(--accent)':'var(--primary)','stroke-width':pk.highlight?2.6:1.8}));
+      if(pk.label) s.appendChild(el('text',{x:px,y:py-7,'text-anchor':'middle',class:'peak-label'},pk.label));
+    });
+    badge(s,W,opts.source||'教学示意 · MS');
+  }
+
+  /* 紫外 UV：横轴 λ nm 递增，纵轴吸光度 A */
+  function uv(target,bands,opts){
+    opts=opts||{}; var minN=opts.minNm||200, maxN=opts.maxNm||400, W=800,H=280,L=56,R=772,T=32,B=230, s=getSvg(target,W,H);
+    var x=function(n){return L+(n-minN)/(maxN-minN)*(R-L)}, y=function(a){return B-a/1.2*(B-T)};
+    s.appendChild(el('path',{d:'M'+L+' '+T+' V'+B+' H'+R,class:'axis'}));
+    for(var n=minN;n<=maxN;n+=40){
+      s.appendChild(el('line',{x1:x(n),y1:B,x2:x(n),y2:B+5,class:'axis'}));
+      s.appendChild(el('text',{x:x(n),y:B+20,'text-anchor':'middle'},String(n)));
+    }
+    s.appendChild(el('text',{x:(L+R)/2,y:H-8,'text-anchor':'middle'},'波长 λ / nm（递增）'));
+    s.appendChild(el('text',{x:18,y:(T+B)/2,'text-anchor':'middle',transform:'rotate(-90 18 '+((T+B)/2)+')'},'吸光度 A'));
+    bands.forEach(function(b){
+      var pts=[];
+      for(var n=minN;n<=maxN;n+=2){
+        var val=(b.a||0.9)*Math.exp(-Math.pow((n-b.nm)/(b.width||18),2));
+        pts.push(x(n).toFixed(1)+','+y(val).toFixed(1));
+      }
+      s.appendChild(el('polyline',{points:pts.join(' '),class:b.dashed?'curve-alt':'curve'}));
+      if(b.label) s.appendChild(el('text',{x:x(b.nm),y:y(b.a||0.9)-8,'text-anchor':'middle',class:'peak-label'},b.label));
+    });
+    badge(s,W,opts.source||'教学示意 · UV');
+  }
+
+  return {ir:ir, nmr1h:nmr1h, nmr13c:nmr13c, ms:ms, uv:uv};
+})();
+
+/* ===== 3. KaikaiChem：内置声明式化学键线式引擎（标准 120° 苯环/链/双键/楔形键/标注） ===== */
+var KaikaiChem=(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+  function fmt(s){return String(s).replace(/([A-Za-z\)])(\d+)/g,function(_,a,d){return a+d.replace(/\d/g,function(c){return SUB[c]})})}
+  function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+
+  function create(target,W,H){
+    W=W||420; H=H||200;
+    var s=typeof target==='string'?document.querySelector(target):target;
+    s.innerHTML=''; s.setAttribute('viewBox','0 0 '+W+' '+H);
+    var gBg=el('g',{}), gBond=el('g',{}), gAtom=el('g',{}), gNote=el('g',{});
+    s.appendChild(gBg); s.appendChild(gBond); s.appendChild(gAtom); s.appendChild(gNote);
+
+    function step(p,deg,len){var r=deg*Math.PI/180,L=len||46;return {x:p.x+Math.cos(r)*L,y:p.y+Math.sin(r)*L,outDeg:deg}}
+    function bond(p1,p2,type,opts){
+      opts=opts||{}; type=type||1;
+      var cls='bond'+(opts.hl?' hl-bond':'');
+      var dx=p2.x-p1.x, dy=p2.y-p1.y, len=Math.hypot(dx,dy)||1, nx=-dy/len, ny=dx/len;
+      if(type==='hbond'){gBond.appendChild(el('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,class:'hbond'}));return}
+      if(type==='wedge'){
+        var w=5.5; gBond.appendChild(el('polygon',{points:p1.x+','+p1.y+' '+(p2.x+nx*w)+','+(p2.y+ny*w)+' '+(p2.x-nx*w)+','+(p2.y-ny*w),fill:opts.hl?'var(--accent)':'var(--ink)'}));return
+      }
+      if(type==='dash'){
+        for(var k=1;k<=5;k++){var t=k/5,w=5.2*t,mx=p1.x+dx*t,my=p1.y+dy*t;
+          gBond.appendChild(el('line',{x1:mx+nx*w,y1:my+ny*w,x2:mx-nx*w,y2:my-ny*w,class:cls}))}return
+      }
+      if(type===2){
+        var o=opts.offset||3.2;
+        gBond.appendChild(el('line',{x1:p1.x+nx*o,y1:p1.y+ny*o,x2:p2.x+nx*o,y2:p2.y+ny*o,class:cls}));
+        gBond.appendChild(el('line',{x1:p1.x-nx*o,y1:p1.y-ny*o,x2:p2.x-nx*o,y2:p2.y-ny*o,class:cls}));
+      }else if(type===3){
+        var o=4.2;
+        [-o,0,o].forEach(function(v){gBond.appendChild(el('line',{x1:p1.x+nx*v,y1:p1.y+ny*v,x2:p2.x+nx*v,y2:p2.y+ny*v,class:cls}))});
+      }else{
+        gBond.appendChild(el('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,class:cls}));
+      }
+    }
+    function atom(p,label,opts){
+      opts=opts||{}; var txt=fmt(label), rw=Math.max(18,txt.length*9.5+6);
+      gAtom.appendChild(el('rect',{x:p.x-rw/2,y:p.y-10,width:rw,height:20,rx:5,class:'atom-halo'}));
+      var cls='atom-txt'+(opts.accent?' accent':(/[ONPS]|Cl|Br|F|I/.test(label)?' hetero':''));
+      gAtom.appendChild(el('text',{x:p.x,y:p.y+5,'text-anchor':'middle',class:cls},txt));
+    }
+    function ring(cx,cy,n,opts){
+      n=n||6; opts=opts||{}; var r=opts.r||44, start=opts.startDeg!=null?opts.startDeg:-90, pts=[];
+      for(var i=0;i<n;i++){
+        var deg=start+i*(360/n), rad=deg*Math.PI/180;
+        pts.push({x:cx+Math.cos(rad)*r,y:cy+Math.sin(rad)*r,outDeg:deg});
+      }
+      for(var i=0;i<n;i++) bond(pts[i],pts[(i+1)%n],(opts.doubles&&opts.doubles.indexOf(i)>=0)?2:1);
+      if(opts.aromatic) gBond.appendChild(el('circle',{cx:cx,cy:cy,r:r*0.64,class:'bond'}));
+      if(opts.hetero) Object.keys(opts.hetero).forEach(function(k){atom(pts[Number(k)],opts.hetero[k])});
+      return pts;
+    }
+    function benzene(cx,cy,opts){return ring(cx,cy,6,Object.assign({aromatic:true},opts||{}))}
+    function bondTo(p,deg,label,type,opts){
+      var np=step(p,deg,(opts&&opts.len)||44);
+      bond(p,np,type||1,opts);
+      if(label) atom(np,label,opts);
+      return np;
+    }
+    function sub(vertex,label,type,opts){return bondTo(vertex,vertex.outDeg,label,type||1,opts)}
+    function chain(x0,y0,count,opts){
+      opts=opts||{}; var len=opts.len||46, dir=opts.startUp?-30:30, pts=[{x:x0,y:y0,outDeg:180}];
+      for(var i=1;i<count;i++){
+        var deg=(i%2===1)?dir:-dir;
+        var np=step(pts[i-1],deg,len);
+        bond(pts[i-1],np,1,opts);
+        pts.push(np);
+      }
+      return pts;
+    }
+    function highlight(p,r,label,dx,dy){
+      gBg.appendChild(el('circle',{cx:p.x,cy:p.y,r:r||22,class:'hl-zone'}));
+      if(label){
+        var tx=p.x+(dx||0), ty=p.y+(dy||-(r||22)-14);
+        gNote.appendChild(el('line',{x1:p.x,y1:p.y+(dy>0?(r||22):-(r||22)),x2:tx,y2:ty+(dy>0?-12:4),class:'note-line'}));
+        gNote.appendChild(el('text',{x:tx,y:ty,'text-anchor':'middle',class:'note-txt'},label));
+      }
+    }
+    function title(txt){gNote.appendChild(el('text',{x:W/2,y:H-8,'text-anchor':'middle',class:'badge-txt'},txt))}
+    return {step:step,bond:bond,atom:atom,ring:ring,benzene:benzene,bondTo:bondTo,sub:sub,chain:chain,highlight:highlight,title:title};
+  }
+  return {create:create};
+})();
+
+/* ===== 4. 本课示例图（复制模板后替换为当前考点数据） ===== */
+KaikaiPlot.ir('#demo-spec',[
+  {wn:3350,depth:48,width:160,shape:'broad',label:'O–H 3350(宽)'},
+  {wn:1715,depth:60,width:22,shape:'sharp',label:'C=O 1715(尖)'}
+],{source:'模板示例 · 教学示意'});
 </script>
 </body>
 </html>

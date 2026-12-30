@@ -1,56 +1,43 @@
-# kaikaiStudy — 可视化学习教练（Codex Skill）
+# kaikaiStudy — 可视化学习教练（Agent Skill）
 
-给 Codex 用的学习 skill：把一门课拆成考点 → 用**信息图式交互 HTML 微课**讲 → 在对话里**出题批改** → 把错题和掌握度**落盘**。
-默认科目：**药剂学**、**波谱解析**；本期考期 2027-01-05、2027-01-07。
+把一门课拆成考点 → 用**离线信息图式交互 HTML 微课**讲透 → 在对话里**真题实战批改** → 把掌握度和错题**落盘**。
+默认冲刺科目：**药剂学**、**波谱解析**（本期考期 `2027-01-05`、`2027-01-07`，可自定义任意课程）。
 
-面向零基础 + ADHD 学习者：一次一个微目标（15–25 分钟），图形先于文字，直觉先于原理，讲完必考。
+面向零基础 + ADHD 学习者：一次锁定 1 个微目标（15–25 分钟，≤ 3 考点），视觉先于文字，直觉先于原理，严格 3 回合节奏省注意力也省额度。
 
-## 安装（macOS · Codex）
+## 核心可靠性设计
+- **内置离线可视化引擎**：`assets/lesson-template.html` 自带 `KaikaiPlot`（IR / ¹H-NMR / ¹³C-NMR / DEPT-135 / MS / UV，坐标轴方向代码锁死防画反）与 `KaikaiChem`（标准 120° 苯环/碳链/楔形键/官能团高亮），拒绝手算 SVG 幻觉，单课输出 Token 节省约 70%。
+- **零依赖确定性工具 `scripts/kaikai.py`**：
+  - `status`：精确计算跨年倒计时、到期错题/二次确认复现、考前冲刺容量预警与本轮推荐目标。
+  - `scan` / `extract`：纯 Python 标准库提取 `.docx` / `.pptx` / `.md`（自动兼容 PDF 文本提取并识别扫描版 PDF），按章按页惰性精读，杜绝吞整本教材烧爆额度。
+  - `validate --open`：交付前自动执行 10 项硬校验（五块顺序、零 CDN 外链、逐项错因、视觉组件、倒计时、字数预警），通过后跨平台打开浏览器（macOS / Windows / Linux）。
+- **冲刺自适应排期与防虚标掌握度**：距考 ≤ 7 天自动切换冲刺模式（100% 优先锁死 `★★★` 核心考点，所有复现日封顶 `考期 - 1 天`）；以 `连对次数` 跨轮确认掌握，防止同轮回声虚标。
+
+## 安装（Codex / Claude Code / Antigravity 通用）
 
 ```bash
+# Codex (macOS / Linux)
 git clone https://github.com/z65862673-rgb/kaikaistudy.git ~/.codex/skills/kaikaistudy
+
+# Windows (PowerShell)
+git clone https://github.com/z65862673-rgb/kaikaistudy.git "$HOME\.codex\skills\kaikaistudy"
 ```
 
-或者直接让你的 Codex 装：
+装好后在对话里说 **「开始复习」** 即可进入流程（也支持「继续学」「讲一下第13章」「考考我」「全真模考」「看进度」）。
 
-> 把 https://github.com/z65862673-rgb/kaikaistudy 克隆到 `~/.codex/skills/kaikaistudy`，确认 `SKILL.md` 已被识别。
-
-装好后在 Codex 里说 **「开始复习」** 就会进入流程。
-
-## 第一次用会问什么
-
-1. 进度文件放哪（默认 `./学习进度/`）
-2. 1/5 和 1/7 分别考哪门
-3. 资料（教材 / 考纲 / PPT / 往年题）放在哪个文件夹
-
-然后自动生成：考点清单、每日计划（倒排到考期）、掌握度表、错题本。
-
-## 触发语
-
-「开始复习」「继续学」「学药剂学」「学波谱解析」「考考我」「出题」「讲一下 ×× 章」
-
-## 目录
+## 目录结构
 
 ```
 kaikaistudy/
-├── SKILL.md                         # 主流程：首次开课 / 每轮学习循环 / 出题规则
+├── SKILL.md                         # 主流程：模式路由 / 首次开课 / 3回合循环 / 模考与刷题
 ├── agents/openai.yaml               # Codex UI 元数据
+├── scripts/kaikai.py                # 查盘倒计时 / 轻量扫资料 / 单章提取 / HTML 校验与打开
 ├── references/
-│   ├── visual-teaching-spec.md      # 可视化教学规范（HTML 微课怎么写）
-│   ├── subjects.md                  # 药剂学 / 波谱解析 默认章节骨架 + 高频考点
-│   └── progress-files.md            # 学习进度/ 下各文件格式
-├── assets/lesson-template.html      # 微课 HTML 模板（自包含、离线可用）
-└── examples/demo-lesson.html        # 达标示例：红外光谱三个区
+│   ├── visual-teaching-spec.md      # 可视化教学规范 + KaikaiPlot/KaikaiChem API 速查
+│   ├── subjects.md                  # 药剂学 / 波谱解析 默认骨架 + 高频公式与易错陷阱锚点
+│   └── progress-files.md            # 学习进度/ 文件格式与掌握度状态机
+├── assets/lesson-template.html      # 离线微课模板（内置 KaikaiPlot + KaikaiChem）
+└── examples/demo-lesson.html        # 达标示例：乙酸 vs 乙酸乙酯结构式 + 红外光谱
 ```
-
-## 学习进度/
-
-```
-学习进度/
-├── 科目配置.md    ├── 考点清单.md    ├── 错题本.md      └── lessons/   # HTML 微课
-├── 资料索引.md    ├── 掌握度.md      └── 每日计划.md
-```
-
-每轮开课先读、结束前写回——换一天也能从上次停下的地方接着学。
 
 [![Powered by Alma](https://alma.now/badge.svg)](https://alma.now)
